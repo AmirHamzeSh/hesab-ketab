@@ -1,17 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id("com.google.devtools.ksp") version "2.0.21-1.0.27"
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.amirhmazesh.hesabketab"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.amirhmazesh.hesabketab"
-        minSdk = 35
-        targetSdk = 36
+        minSdk = 24
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -20,7 +20,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -54,11 +55,11 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 
     // Room
-    val room_version = "2.5.1" // <<-- نسخه‌ها باید یکسان باشند
-    implementation("androidx.room:room-runtime:$room_version")
-    implementation("androidx.room:room-ktx:$room_version")
-    ksp("androidx.room:room-compiler:$room_version")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
+    implementation(libs.kotlinx.coroutines.android)
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
 }

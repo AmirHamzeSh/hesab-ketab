@@ -10,4 +10,9 @@
         android:id="@+id/navigation_transactions"
         android:icon="@drawable/ic_transactions"
         android:title="تراکنش‌ها" />
+
+    <item
+        android:id="@+id/navigation_categories"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="دسته‌بندی‌ها" />
 </menu>

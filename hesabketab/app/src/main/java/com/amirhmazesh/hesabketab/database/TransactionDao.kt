@@ -28,6 +28,12 @@ interface TransactionDao {
     @Query("SELECT SUM(amount) FROM transactions WHERE type = 'expense' AND date BETWEEN :startDate AND :endDate")
     fun getExpenseForPeriod(startDate: Long, endDate: Long): Flow<Double?>
 
+    @Query("SELECT SUM(amount) FROM transactions WHERE type = 'income'")
+    fun getTotalIncome(): Flow<Double?>
+
+    @Query("SELECT SUM(amount) FROM transactions WHERE type = 'expense'")
+    fun getTotalExpense(): Flow<Double?>
+
     @Delete
     suspend fun delete(transaction: Transaction)
 

@@ -19,7 +19,7 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        replace(fragment = dashboardFragment())
+        replace(fragment = DashboardFragment())
         setupBottomNavigation()
     }
 
@@ -28,17 +28,20 @@ class MainActivity : AppCompatActivity() {
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.navigation_dashboard -> {
-                    // اگر فرگمنت داشبورد از قبل نمایش داده نشده، آن را جایگزین کنید
-                    if (supportFragmentManager.findFragmentById(R.id.flFragment) !is dashboardFragment) {
-                        replace(dashboardFragment())
-                    }
-                    true // بازگشت true برای نشان دادن اینکه رویداد مدیریت شده است
-                }
-                R.id.navigation_transactions -> {
-                    if (supportFragmentManager.findFragmentById(R.id.flFragment) !is transactionsFragment) {
-                        replace(transactionsFragment())
+                    if (supportFragmentManager.findFragmentById(R.id.flFragment) !is DashboardFragment) {
+                        replace(DashboardFragment())
                     }
                     true
+                }
+                R.id.navigation_transactions -> {
+                    if (supportFragmentManager.findFragmentById(R.id.flFragment) !is TransactionsFragment) {
+                        replace(TransactionsFragment())
+                    }
+                    true
+                }
+                R.id.navigation_categories -> {
+                    startActivity(Intent(this, ManageCategoriesActivity::class.java))
+                    false // Don't select the item since it's an activity
                 }
                 else -> false
             }

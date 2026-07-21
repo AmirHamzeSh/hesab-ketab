@@ -1,20 +1,6 @@
 <resources>
     <string name="app_name">حساب کتاب</string>
 
-    <string-array name="expense_categories">
-        <item>خوراک</item>
-        <item>حمل و نقل</item>
-        <item>خانه</item>
-        <item>سرگرمی</item>
-        <item>پوشاک</item>
-        <item>سلامتی</item>
-        <item>سایر</item>
-    </string-array>
-
-    <string-array name="income_categories">
-        <item>حقوق</item>
-        <item>طلب</item>
-    </string-array>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

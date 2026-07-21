@@ -15,8 +15,6 @@ import androidx.lifecycle.lifecycleScope
 import com.amirhmazesh.hesabketab.database.AppDatabase
 import com.amirhmazesh.hesabketab.database.Transaction
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.util.Date
 
 class AddTransactionActivity : AppCompatActivity() {
     private lateinit var btn_save_transaction: Button
@@ -40,6 +38,17 @@ class AddTransactionActivity : AppCompatActivity() {
         gettype = intent.getStringExtra("type") ?:""
         appDb = AppDatabase.getDatabase(this)
 
+        val toolbar = findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)
+        if (gettype == "income") {
+            toolbar.title = "ثبت درآمد جدید"
+            findViewById<com.google.android.material.button.MaterialButton>(R.id.btn_save_transaction)
+                .backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.income_green))
+        } else {
+            toolbar.title = "ثبت هزینه جدید"
+            findViewById<com.google.android.material.button.MaterialButton>(R.id.btn_save_transaction)
+                .backgroundTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.expense_red))
+        }
+
         btn_save_transaction = findViewById(R.id.btn_save_transaction)
         btn_save_transaction.setOnClickListener {
             saveTransaction()
@@ -49,44 +58,31 @@ class AddTransactionActivity : AppCompatActivity() {
         et_description = findViewById(R.id.et_description)
         spinnerCategory = findViewById(R.id.spinner_category)
 
+        val (year, month, day) = DateHelper.getCurrentPersianDate()
+
         et_year = findViewById(R.id.et_year)
-        et_year.setText( LocalDate.now().year.toString())
+        et_year.setText(year.toString())
 
         et_mounth = findViewById(R.id.et_mounth)
-        et_mounth.setText(LocalDate.now().monthValue.toString())
+        et_mounth.setText(month.toString())
 
         et_day = findViewById(R.id.et_day)
-        et_day.setText(LocalDate.now().dayOfMonth.toString())
+        et_day.setText(day.toString())
         setupCategorySpinner()
     }
 
     private fun setupCategorySpinner() {
-        if(gettype=="income") {
-            ArrayAdapter.createFromResource(
-                this,
-                R.array.income_categories,
-                android.R.layout.simple_spinner_item
-            ).also { adapter ->
-
+        lifecycleScope.launch {
+            appDb.categoryDao().getCategoriesByType(gettype).collect { categories ->
+                val categoryNames = categories.map { it.name }
+                val adapter = ArrayAdapter(
+                    this@AddTransactionActivity,
+                    android.R.layout.simple_spinner_item,
+                    categoryNames
+                )
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-
                 spinnerCategory.adapter = adapter
-
             }
-            return
-        }else if(gettype=="expense") {
-
-        ArrayAdapter.createFromResource(
-            this,
-            R.array.expense_categories,
-            android.R.layout.simple_spinner_item
-        ).also { adapter ->
-
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-
-            spinnerCategory.adapter = adapter
-
-        }
         }
     }
 
@@ -108,9 +104,11 @@ class AddTransactionActivity : AppCompatActivity() {
                 amount = amount,
                 type = gettype,
                 category = category,
-                date = LocalDate.of(et_year.getText().toString().toInt(),
-                    et_mounth.getText().toString().toInt(),
-                    et_day.getText().toString().toInt()).toEpochDay(),
+                date = DateHelper.persianToEpochDay(
+                    et_year.text.toString().toInt(),
+                    et_mounth.text.toString().toInt(),
+                    et_day.text.toString().toInt()
+                ),
                 description = description
             )
 

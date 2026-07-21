@@ -1,0 +1,17 @@
+package com.amirhmazesh.hesabketab
+
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
+import androidx.viewpager2.adapter.FragmentStateAdapter
+
+class CategoryPagerAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
+    override fun getItemCount(): Int = 2
+
+    override fun createFragment(position: Int): Fragment {
+        return if (position == 0) {
+            CategoryListFragment.newInstance("expense")
+        } else {
+            CategoryListFragment.newInstance("income")
+        }
+    }
+}
